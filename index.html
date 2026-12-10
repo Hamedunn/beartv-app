@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BearTV — دانلود اپ تلویزیون</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a0f; color: #fafafa; font-family: Tahoma, Arial, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .card { background: #12121a; border: 1px solid #27272a; border-radius: 20px; padding: 40px 32px; max-width: 520px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .bear { font-size: 64px; line-height: 1; }
+  h1 { font-size: 32px; margin: 12px 0 8px; }
+  h1 .accent { color: #f97316; }
+  p.sub { color: #a1a1aa; font-size: 15px; line-height: 1.8; }
+  .btn { display: block; margin: 24px auto 0; background: #f97316; color: #fff; text-decoration: none; font-size: 18px; font-weight: bold; padding: 16px 24px; border-radius: 14px; transition: .2s; }
+  .btn:hover { background: #fb923c; transform: translateY(-1px); }
+  .meta { margin-top: 18px; color: #71717a; font-size: 13px; line-height: 2; }
+  .meta a { color: #f97316; word-break: break-all; }
+  .steps { text-align: right; margin: 24px auto 0; max-width: 420px; color: #d4d4d8; font-size: 14px; line-height: 2.1; }
+  .steps b { color: #f97316; }
+  code { background: #1a1a2e; padding: 2px 8px; border-radius: 6px; direction: ltr; display: inline-block; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="bear">🐻</div>
+    <h1>Bear<span class="accent">TV</span></h1>
+    <p class="sub">اپ پخش زنده تلویزیون برای اندروید تی‌وی<br/>بیش از ۲۲٬۰۰۰ کانال — بدون نیاز به تنظیمات</p>
+    <a class="btn" href="BearTV.apk">⬇️ دانلود و نصب اپ (APK)</a>
+    <div class="steps">
+      <div><b>۱.</b> روی دکمه بالا بزنید و فایل APK دانلود شود.</div>
+      <div><b>۲.</b> در تلویزیون/باکس اندروید، اجازه «نصب از منابع ناشناس» را فعال کنید.</div>
+      <div><b>۳.</b> فایل دانلود شده را باز کنید و نصب کنید.</div>
+      <div><b>۴.</b> اپ BearTV را اجرا کنید — کانال‌ها آماده‌اند.</div>
+    </div>
+    <div class="meta">
+      لینک پلی‌لیست (برای پخش‌کننده‌های دیگر):<br/>
+      <a href="BearTV_Channels.m3u">https://hamedunn.github.io/beartv-app/BearTV_Channels.m3u</a><br/>
+      <span id="ver"></span>
+    </div>
+  </div>
+<script>
+fetch('version.json').then(r=>r.ok?r.json():null).then(j=>{
+  if(j) document.getElementById('ver').textContent = 'نسخه ' + j.versionName + ' — آخرین بروزرسانی خودکار';
+}).catch(()=>{});
+</script>
+</body>
+</html>
